@@ -11,7 +11,7 @@ authors = "ErrorMikey"
 description = '''
 Automatically left and right clicks for you, how kind!
 '''
-iconFile = "assets/autoclicker-fabric/icon.png"
+iconFile = "assets/autoclicker/icon.png"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
