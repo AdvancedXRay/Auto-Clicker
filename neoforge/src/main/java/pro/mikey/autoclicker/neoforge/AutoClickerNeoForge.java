@@ -52,8 +52,8 @@ public final class AutoClickerNeoForge {
     public static void constructMod(FMLConstructModEvent event){
         ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> new IConfigScreenFactory() {
             @Override
-            public @NotNull Screen createScreen(@NotNull ModContainer arg, @NotNull Screen arg2) {
-                return (autoClicker.getConfigScreen());
+            public @NotNull Screen createScreen(@NotNull ModContainer container, @NotNull Screen parent) {
+                return autoClicker.getConfigScreen(parent);
             }
         });
     }

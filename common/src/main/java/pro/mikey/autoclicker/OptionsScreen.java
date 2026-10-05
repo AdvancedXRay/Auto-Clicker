@@ -21,13 +21,15 @@ public class OptionsScreen extends Screen {
     private EditBox leftHoldingSpamSpeed;
     private EditBox rightHoldingSpamSpeed;
     private EditBox jumpHoldingSpamSpeed;
+    private final @Nullable Screen parent;
 
-    protected OptionsScreen() {
+    protected OptionsScreen(@Nullable Screen parent) {
         super(Component.empty());
+        this.parent = parent;
     }
 
     public static Screen createScreen(@Nullable Screen parent) {
-        return new OptionsScreen();
+        return new OptionsScreen(parent);
     }
 
     @Override
@@ -271,13 +273,17 @@ public class OptionsScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        int keyCode = event.key();
-        if (keyCode == AutoClicker.openConfig.getDefaultKey().getValue()) {
+        if (AutoClicker.openConfig.matches(event)) {
             this.onClose();
             return true;
         }
 
         return super.keyPressed(event);
+    }
+
+    @Override
+    public void onClose() {
+        this.minecraft.gui.setScreen(this.parent);
     }
 
     @Override
