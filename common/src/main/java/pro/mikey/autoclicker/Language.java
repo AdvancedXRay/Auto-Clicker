@@ -20,18 +20,13 @@ public enum Language {
     GUI_HUD_LOCATION("autoclicker-fabric.gui.hud-location");
 
     private final String key;
-    MutableComponent text;
 
     Language(String langKey) {
-        this.text = Component.translatable(langKey);
         this.key = langKey;
     }
 
-    public MutableComponent getText() {
-        return this.text;
-    }
-
-    public Component getText(Object... args) {
+    // Always a fresh component, callers are free to style it
+    public MutableComponent getText(Object... args) {
         return Component.translatable(this.key, args);
     }
 }

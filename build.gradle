@@ -61,8 +61,8 @@ subprojects {
     }
 
     jar {
-        from("LICENSE") {
-            rename { "${it}_${project.archivesBaseName}" }
+        from(rootProject.file("LICENSE")) {
+            rename { "${it}_${project.base.archivesName.get()}" }
         }
     }
 

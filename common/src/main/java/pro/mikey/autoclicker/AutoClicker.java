@@ -8,6 +8,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -20,6 +21,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.sdl.SDLKeycode;
 
 import java.io.FileReader;
@@ -197,19 +199,10 @@ public class AutoClicker {
         if (key.isSpamming()) {
             // How to handle the click if it's done by spamming
             if (key.getSpeed() > 0) {
-                if (key.getTimeout() <= 1) {
-                    if (key.getTimeout() <= 0) {
-                        key.resetTimeout();
-                    }
-
-                    // Press the button twice by toggling 1 and 0
-                    key.getKey().setDown(key.getTimeout() == 1);
-
-                    if (key.getKey().isDown()) {
-                        this.attemptMobAttack(mc, key);
-                    }
+                key.getKey().setDown(key.tickSpam());
+                if (key.getKey().isDown()) {
+                    this.attemptMobAttack(mc, key);
                 }
-                key.decreaseTimeout();
             } else {
                 // Handle the click if it's done normally
                 key.getKey().setDown(!key.getKey().isDown());
@@ -291,11 +284,11 @@ public class AutoClicker {
         }
 
         while (openConfig.consumeClick()) {
-            mc.gui.setScreen(getConfigScreen());
+            mc.gui.setScreen(getConfigScreen(null));
         }
     }
 
-    public OptionsScreen getConfigScreen(){
-        return new OptionsScreen();
+    public OptionsScreen getConfigScreen(@Nullable Screen parent) {
+        return new OptionsScreen(parent);
     }
 }

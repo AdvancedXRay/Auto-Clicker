@@ -5,12 +5,11 @@ import net.minecraft.client.KeyMapping;
 public class Holding {
     private final KeyMapping key;
     Config.SharedConfig config;
-    private int timeout;
+    private int spamTicks;
 
     public Holding(KeyMapping key, Config.SharedConfig config) {
         this.config = config;
         this.key = key;
-        this.timeout = config.getCpt();
     }
 
     public boolean isRespectCooldown() {
@@ -47,6 +46,10 @@ public class Holding {
 
     public void setActive(boolean active) {
         this.config.setActive(active);
+        if (!active) {
+            // The tick handler stops touching this key once inactive, so release it here or it stays held
+            this.key.setDown(false);
+        }
     }
 
     public boolean isSpamming() {
@@ -65,20 +68,14 @@ public class Holding {
         this.config.setCpt(speed);
     }
 
-    public int getTimeout() {
-        return this.timeout;
-    }
-
-    public void resetTimeout() {
-        this.timeout = this.config.getCpt();
-    }
-
-    public void decreaseTimeout() {
-        if ((this.timeout - 1) < 0) {
-            return;
-        }
-
-        this.timeout -= 1;
+    /**
+     * Advances the spam timer and logically determines if a click should be sent this tick.
+     * @return true if a click should be sent this tick, false otherwise
+     */
+    public boolean tickSpam() {
+        int period = Math.max(2, this.config.getCpt());
+        this.spamTicks = (this.spamTicks + 1) % period;
+        return this.spamTicks == 0;
     }
 
     public static class AttackHolding extends Holding {
