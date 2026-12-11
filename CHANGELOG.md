@@ -1,3 +1,13 @@
+## [26.3.0.2]
+
+### Fixed
+- Spam clicking now fires at a steady rate based on the configured clicks-per-tick, instead of the old timeout toggle that could misfire
+- Keys are now released when auto-clicking is turned off, so they no longer stay held down
+- Closing the options screen now returns to the screen it was opened from
+- The open-config keybind now closes the options screen even if it has been rebound
+- NeoForge: the mod logo now shows correctly in the mod list
+- NeoForge: the mod is now client-only, so it no longer tries to load on dedicated servers
+
 ## [26.3.0.1]
 
 ### Changed
