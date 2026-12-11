@@ -118,7 +118,7 @@ public class AutoClicker {
         }
     }
 
-    public void renderGameOverlayEvent(GuiGraphicsExtractor context, DeltaTracker delta) {
+    public void renderGameOverlayEvent(GuiGraphicsExtractor context) {
 
         if ((!leftHolding.isActive() && !rightHolding.isActive() && !jumpHolding.isActive()) || !this.isActive || !config.getHudConfig().isEnabled()) {
             return;

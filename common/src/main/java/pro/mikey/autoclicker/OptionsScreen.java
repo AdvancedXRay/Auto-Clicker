@@ -240,14 +240,14 @@ public class OptionsScreen extends Screen {
         return "top-left";
     }
 
-    private void renderHelpingTip(GuiGraphicsExtractor context, Component text, int mouseX, int mouseY) {
+    private void renderHelpingTip(GuiGraphicsExtractor context, Component text) {
         context.tooltip(
-            this.font, this.font.split(FormattedText.of(text.getString()), 250).stream().map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            this.font, this.font.split(FormattedText.of(text.getString()), 250).stream().map(ClientTooltipComponent::create).toList(), context.mouseX(), context.mouseY(), DefaultTooltipPositioner.INSTANCE, null, 0);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
 
         context.text(
             this.font,Language.GUI_ATTACK.getText().getVisualOrderText(), this.width / 2 - 200, this.height / 2 - 116, 0xFFFFFFFF);
@@ -260,13 +260,13 @@ public class OptionsScreen extends Screen {
 
         for (Button button : buttonTooltips.keySet()) {
         	if (button.isHovered()) {
-        		this.renderHelpingTip(context, Component.translatable(this.buttonTooltips.get(button)), mouseX, mouseY);
+        		this.renderHelpingTip(context, Component.translatable(this.buttonTooltips.get(button)));
         	}
         }
 
         for (EditBox widget : sliderTooltips.keySet()) {
         	if (widget.isHovered()) {
-        		this.renderHelpingTip(context, Component.translatable(this.sliderTooltips.get(widget)), mouseX, mouseY);
+        		this.renderHelpingTip(context, Component.translatable(this.sliderTooltips.get(widget)));
         	}
         }
     }

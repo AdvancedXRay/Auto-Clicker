@@ -28,8 +28,8 @@ public final class AutoClickerFabricClient implements ClientModInitializer {
 
     private class OverlayRenderLayer implements HudElement {
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-            autoClicker.renderGameOverlayEvent(graphics, deltaTracker);
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
+            autoClicker.renderGameOverlayEvent(graphics);
         }
     }
 }

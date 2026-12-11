@@ -13,7 +13,7 @@ import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
@@ -44,8 +44,8 @@ public final class AutoClickerNeoForge {
         autoClicker.clientTickEvent(Minecraft.getInstance());
     }
 
-    public void onHudRender(RenderGuiEvent.Pre event){
-        autoClicker.renderGameOverlayEvent(event.getGuiGraphics(), event.getPartialTick());
+    public void onHudRender(RenderHudEvent.Pre event){
+        autoClicker.renderGameOverlayEvent(event.getGuiGraphics());
     }
 
     @SubscribeEvent

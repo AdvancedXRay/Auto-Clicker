@@ -1,8 +1,8 @@
 plugins {
     id 'java-library'
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT' apply(false)
-    id 'net.neoforged.moddev' version '2.0.147' apply(false)
-    id "me.modmuss50.mod-publish-plugin" version "2.2.0"
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' apply(false)
+    id 'net.neoforged.moddev' version '2.0.148' apply(false)
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
     id "dev.nanite.nanite-plugin" version "0.1.0-SNAPSHOT"
 }
 
@@ -176,6 +176,6 @@ publishMods {
         repository = "AdvancedXRay/Auto-Clicker"
         accessToken = providers.environmentVariable("GITHUB_TOKEN")
         commitish = providers.environmentVariable("GITHUB_SHA").orElse("main")
-        tagName = providers.environmentVariable("GITHUB_REF_NAME").orElse("v${mod_version}")
+        tagName = providers.environmentVariable("GITHUB_REF_NAME").orElse("v${project.version}")
     }
 }
