@@ -4,6 +4,7 @@ package pro.mikey.autoclicker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
@@ -210,7 +211,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_HUD_ENABLED.getText(AutoClicker.hudConfig.isEnabled()));
                     AutoClicker.getInstance().saveConfig();
                 })
-                .bounds(x - 65, y + 38, 130, 20)
+                .bounds(x - 132, y + 38, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.hud-enabled");
 
@@ -221,9 +222,36 @@ public class OptionsScreen extends Screen {
                         button.setMessage(Language.GUI_HUD_LOCATION.getText(AutoClicker.hudConfig.getLocation()));
                         AutoClicker.getInstance().saveConfig();
                     })
-                .bounds(x - 65, y + 60, 130, 20)
+                .bounds(x - 132, y + 60, 130, 20)
                         .build()
         ), "autoclicker-fabric.gui.help.hud-location");
+
+        this.addRenderableWidget(
+                Button.builder(Language.GUI_TRIGGERS.getText(), (button) ->
+                        this.minecraft.gui.setScreen(new StopTriggersScreen(this)))
+                .bounds(x + 3, y + 60, 130, 20)
+                .build()
+        );
+
+        Config.StopTriggersConfig triggers = AutoClicker.getInstance().getConfig().getStopTriggers();
+        Button triggersToggle = Button.builder(triggersToggleText(triggers), (button) -> {
+                    triggers.setEnabled(!triggers.isEnabled());
+                    button.setMessage(triggersToggleText(triggers));
+                    button.setTooltip(triggersToggleTooltip(triggers));
+                    AutoClicker.getInstance().saveConfig();
+                })
+                .bounds(x + 3, y + 38, 130, 20)
+                .tooltip(triggersToggleTooltip(triggers))
+                .build();
+        this.addRenderableWidget(triggersToggle);
+    }
+
+    private static Component triggersToggleText(Config.StopTriggersConfig config) {
+        return Language.GUI_TRIGGERS_ENABLED.getText(config.isEnabled());
+    }
+
+    private static Tooltip triggersToggleTooltip(Config.StopTriggersConfig config) {
+        return Tooltip.create((config.isEnabled() ? Language.GUI_TRIGGERS_ON : Language.GUI_TRIGGERS_OFF).getText());
     }
 
     private String getNextLocation(String currentLocation){

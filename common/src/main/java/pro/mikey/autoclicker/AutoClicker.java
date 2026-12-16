@@ -8,7 +8,10 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -55,6 +58,7 @@ public class AutoClicker {
     public static Config.HudConfig hudConfig;
     private static AutoClicker INSTANCE;
     private boolean isActive = false;
+    private final StopTriggers stopTriggers = new StopTriggers();
     private Config config = new Config(
             new Config.LeftMouseConfig(false, false, 0, false, false, false),
             new Config.RightMouseConfig(false, false, 0),
@@ -103,6 +107,10 @@ public class AutoClicker {
         rightHolding = new Holding(client.options.keyUse, this.config.getRightClick());
         jumpHolding = new Holding(client.options.keyJump, this.config.getJump());
         hudConfig = this.config.getHudConfig();
+    }
+
+    public Config getConfig() {
+        return this.config;
     }
 
     public void saveConfig() {
@@ -171,7 +179,20 @@ public class AutoClicker {
         if (mc.player == null || mc.level == null) {
             return;
         }
-        if(!mc.player.isAlive()) this.isActive = false;
+        if (this.isActive) {
+            this.stopTriggers.tick(mc);
+            StopTriggers.Fired fired = this.stopTriggers.check(mc.player, this.config.getStopTriggers());
+            if (fired != null) {
+                this.fire(mc, fired);
+                // The player and level are gone after a disconnect
+                if (fired.mode() == Config.TriggerMode.DISCONNECT) return;
+            } else if (mc.player.isDeadOrDying()) {
+                // Death trigger is off: stay on, but send no input until respawn
+                this.releaseKeys();
+                this.keyInputEvent(mc);
+                return;
+            }
+        }
 
         if (this.isActive) {
             if (leftHolding.isActive()) {
@@ -188,6 +209,29 @@ public class AutoClicker {
         }
 
         this.keyInputEvent(mc);
+    }
+
+    private void fire(Minecraft mc, StopTriggers.Fired fired) {
+        assert mc.player != null && mc.level != null;
+        this.isActive = false;
+        this.releaseKeys();
+
+        if (fired.mode() == Config.TriggerMode.DISCONNECT) {
+            LOGGER.info("Stop trigger {} fired, disconnecting", fired.trigger());
+            // Mirrors Minecraft#disconnectFromWorld, but ends on a screen that shows the reason
+            Screen back = mc.isLocalServer() ? new TitleScreen() : new JoinMultiplayerScreen(new TitleScreen());
+            mc.level.disconnect(fired.reason());
+            mc.disconnect(new DisconnectedScreen(back, Language.TRIGGER_DISCONNECTED.getText(), fired.reason()), false);
+        } else {
+            LOGGER.info("Stop trigger {} fired, stopping", fired.trigger());
+            mc.player.sendSystemMessage(Language.TRIGGER_STOPPED.getText(fired.reason()).withStyle(ChatFormatting.RED));
+        }
+    }
+
+    private void releaseKeys() {
+        if(leftHolding.isActive()) leftHolding.getKey().setDown(false);
+        if(rightHolding.isActive()) rightHolding.getKey().setDown(false);
+        if(jumpHolding.isActive()) jumpHolding.getKey().setDown(false);
     }
 
     private void handleActiveHolding(Minecraft mc, Holding key) {
@@ -269,6 +313,16 @@ public class AutoClicker {
     private void keyInputEvent(Minecraft mc) {
         assert mc.player != null;
         while (toggleHolding.consumeClick()) {
+            if (!this.isActive) {
+                // Refuse to start if a trigger would fire immediately
+                this.stopTriggers.reset(mc.player);
+                StopTriggers.Fired blocking = this.stopTriggers.check(mc.player, this.config.getStopTriggers());
+                if (blocking != null) {
+                    mc.player.sendOverlayMessage(Language.TRIGGER_CANT_START.getText(blocking.reason()).withStyle(ChatFormatting.RED));
+                    continue;
+                }
+            }
+
             this.isActive = !this.isActive;
             mc.player.sendOverlayMessage(
                     (this.isActive ? Language.MSG_HOLDING_KEYS : Language.MSG_RELEASED_KEYS)
@@ -277,9 +331,7 @@ public class AutoClicker {
                     );
 
             if (!this.isActive) {
-                if(leftHolding.isActive()) leftHolding.getKey().setDown(false);
-                if(rightHolding.isActive()) rightHolding.getKey().setDown(false);
-                if(jumpHolding.isActive()) jumpHolding.getKey().setDown(false);
+                this.releaseKeys();
             }
         }
 
