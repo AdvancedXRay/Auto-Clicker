@@ -37,9 +37,9 @@ public class OptionsScreen extends Screen {
     protected void init() {
         int x = (this.width / 2), y = (this.height / 2);
 
-        leftHoldingSpamSpeed = new EditBox(minecraft.font, x - 100, y-72, 30, 20, Component.literal(String.valueOf(AutoClicker.leftHolding.getSpeed())));
-        rightHoldingSpamSpeed = new EditBox(minecraft.font, x + 35, y-72, 30, 20, Component.literal(String.valueOf(AutoClicker.rightHolding.getSpeed())));
-        jumpHoldingSpamSpeed = new EditBox(minecraft.font, x + 170, y-72, 30, 20, Component.literal(String.valueOf(AutoClicker.jumpHolding.getSpeed())));
+        leftHoldingSpamSpeed = new EditBox(minecraft.font, x - 200, y-50, 130, 20, Component.literal(String.valueOf(AutoClicker.leftHolding.getSpeed())));
+        rightHoldingSpamSpeed = new EditBox(minecraft.font, x - 65, y-50, 130, 20, Component.literal(String.valueOf(AutoClicker.rightHolding.getSpeed())));
+        jumpHoldingSpamSpeed = new EditBox(minecraft.font, x + 70, y-50, 130, 20, Component.literal(String.valueOf(AutoClicker.jumpHolding.getSpeed())));
 
         leftHoldingSpamSpeed.setValue(String.valueOf(AutoClicker.leftHolding.getSpeed()));
         rightHoldingSpamSpeed.setValue(String.valueOf(AutoClicker.rightHolding.getSpeed()));
@@ -139,7 +139,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_SPAMMING.getText(AutoClicker.leftHolding.isSpamming()));
                     AutoClicker.getInstance().saveConfig();
             })
-            .bounds(x - 200, y - 72, 96, 20)
+            .bounds(x - 200, y - 72, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.spamming");
 
@@ -150,7 +150,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_SPAMMING.getText(AutoClicker.rightHolding.isSpamming()));
                     AutoClicker.getInstance().saveConfig();
             })
-            .bounds(x - 65, y - 72, 96, 20)
+            .bounds(x - 65, y - 72, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.spamming");
 
@@ -161,7 +161,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_SPAMMING.getText(AutoClicker.jumpHolding.isSpamming()));
                     AutoClicker.getInstance().saveConfig();
             })
-            .bounds(x + 70, y - 72, 96, 20)
+            .bounds(x + 70, y - 72, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.spamming");
 
@@ -178,7 +178,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_RESPECT_COOLDOWN.getText(AutoClicker.leftHolding.isRespectCooldown()));
                     AutoClicker.getInstance().saveConfig();
             })
-            .bounds(x - 200, y - 50, 130, 20)
+            .bounds(x - 200, y - 28, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.cooldown");
 
@@ -189,7 +189,7 @@ public class OptionsScreen extends Screen {
                                     button.setMessage(Language.GUI_RESPECT_SHIELD.getText(AutoClicker.leftHolding.isRespectShield()));
                                     AutoClicker.getInstance().saveConfig();
                                 })
-                .bounds(x - 200, y - 28, 130, 20)
+                .bounds(x - 200, y - 6, 130, 20)
                         .build()
         ), "autoclicker-fabric.gui.help.shield");
 
@@ -200,7 +200,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_MOB_MODE.getText(AutoClicker.leftHolding.isMobMode()));
                     AutoClicker.getInstance().saveConfig();
             })
-            .bounds(x - 200, y - 6, 130, 20)
+            .bounds(x - 200, y + 16, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.mob-mode");
 
@@ -211,7 +211,7 @@ public class OptionsScreen extends Screen {
                     button.setMessage(Language.GUI_HUD_ENABLED.getText(AutoClicker.hudConfig.isEnabled()));
                     AutoClicker.getInstance().saveConfig();
                 })
-                .bounds(x - 132, y + 16, 130, 20)
+                .bounds(x - 132, y + 38, 130, 20)
             .build()
         ), "autoclicker-fabric.gui.help.hud-enabled");
 
@@ -222,14 +222,14 @@ public class OptionsScreen extends Screen {
                         button.setMessage(Language.GUI_HUD_LOCATION.getText(AutoClicker.hudConfig.getLocation()));
                         AutoClicker.getInstance().saveConfig();
                     })
-                .bounds(x - 132, y + 38, 130, 20)
+                .bounds(x - 132, y + 60, 130, 20)
                         .build()
         ), "autoclicker-fabric.gui.help.hud-location");
 
         this.addRenderableWidget(
                 Button.builder(Language.GUI_TRIGGERS.getText(), (button) ->
                         this.minecraft.gui.setScreen(new StopTriggersScreen(this)))
-                .bounds(x + 3, y + 38, 130, 20)
+                .bounds(x + 3, y + 60, 130, 20)
                 .build()
         );
 
@@ -240,7 +240,7 @@ public class OptionsScreen extends Screen {
                     button.setTooltip(triggersToggleTooltip(triggers));
                     AutoClicker.getInstance().saveConfig();
                 })
-                .bounds(x + 3, y + 16, 130, 20)
+                .bounds(x + 3, y + 38, 130, 20)
                 .tooltip(triggersToggleTooltip(triggers))
                 .build();
         this.addRenderableWidget(triggersToggle);
