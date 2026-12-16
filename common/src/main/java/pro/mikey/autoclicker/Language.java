@@ -17,7 +17,15 @@ public enum Language {
     GUI_RESPECT_SHIELD("autoclicker-fabric.gui.shield"),
     GUI_MOB_MODE("autoclicker-fabric.gui.mob-mode"),
     GUI_HUD_ENABLED("autoclicker-fabric.gui.hud-enabled"),
-    GUI_HUD_LOCATION("autoclicker-fabric.gui.hud-location");
+    GUI_HUD_LOCATION("autoclicker-fabric.gui.hud-location"),
+    GUI_TRIGGERS("autoclicker-fabric.gui.triggers"),
+    GUI_TRIGGERS_ENABLED("autoclicker-fabric.gui.triggers-enabled"),
+    GUI_TRIGGERS_ON("autoclicker-fabric.gui.triggers-on"),
+    GUI_TRIGGERS_OFF("autoclicker-fabric.gui.triggers-off"),
+    TRIGGERS_TITLE("autoclicker-fabric.trigger.title"),
+    TRIGGER_STOPPED("autoclicker-fabric.trigger.stopped"),
+    TRIGGER_CANT_START("autoclicker-fabric.trigger.cant-start"),
+    TRIGGER_DISCONNECTED("autoclicker-fabric.trigger.disconnected");
 
     private final String key;
 
