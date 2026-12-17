@@ -79,6 +79,7 @@ public class Config {
             super(active, spamming, cpt);
 
             this.respectCooldown = respectCooldown;
+            this.respectShield = respectShield;
             this.mobMode = mobMode;
         }
 
